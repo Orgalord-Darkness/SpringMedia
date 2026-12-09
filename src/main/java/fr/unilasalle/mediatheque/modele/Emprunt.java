@@ -3,7 +3,7 @@ package fr.unilasalle.mediatheque.modele;
 import java.time.LocalDate;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
-import fr.unilasalle.mediatheque.modele.Livre;
+import fr.unilasalle.mediatheque.modele.Document;
 
 @Entity
 public class Emprunt {
@@ -13,7 +13,7 @@ public class Emprunt {
 
     @ManyToOne
     @NotNull
-    private Livre livre;
+    private Document document;
 
     private String emprunteur;
 
@@ -21,8 +21,8 @@ public class Emprunt {
 
     private LocalDate dateRetourPrevue;
 
-    public Emprunt(Livre livre, String emprunteur, LocalDate dateEmprunt, LocalDate dateRetourPrevue) {
-        this.livre = livre;
+    public Emprunt(Document document, String emprunteur, LocalDate dateEmprunt, LocalDate dateRetourPrevue) {
+        this.document = document;
         this.emprunteur = emprunteur;
         this.dateEmprunt = dateEmprunt;
         this.dateRetourPrevue = dateRetourPrevue;
@@ -34,8 +34,8 @@ public class Emprunt {
         return id;
     }
 
-    public Livre getLivre() {
-        return livre;
+    public Document getDocument() {
+        return document;
     }
 
     public LocalDate getDateEmprunt() {
@@ -46,8 +46,8 @@ public class Emprunt {
         return dateRetourPrevue;
     }
 
-    public void setLivre(Livre livre) {
-        this.livre = livre;
+    public void setDocument(Document document) {
+        this.document = document;
     }
 
     public void setDateEmprunt(LocalDate dateEmprunt) {
