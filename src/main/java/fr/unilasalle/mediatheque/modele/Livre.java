@@ -14,10 +14,6 @@ public class Livre extends Document{
 
     public Livre() {}
 
-    @Override
-    public int dureeMaxEmprunt() {
-        return 21;
-    }
 
     public Integer getNbPages() {
         return nbPages;
@@ -25,5 +21,13 @@ public class Livre extends Document{
 
     public void setNbPages(Integer nbPages) {
         this.nbPages = nbPages;
+    }
+
+    @Override
+    public int dureeMaxEmprunt() {
+        if (this.nbPages > 500) {
+            return 28;
+        }
+        return 21;
     }
 }

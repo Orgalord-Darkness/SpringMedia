@@ -51,7 +51,7 @@ public class DocumentService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Ce document est déjà emprunté");
         } else {
             document.setDisponible(false);
-            Emprunt emprunt = new Emprunt(document, emprunteur, LocalDate.now(), LocalDate.now().plusDays(21));
+            Emprunt emprunt = new Emprunt(document, emprunteur, LocalDate.now(), LocalDate.now().plusDays(document.dureeMaxEmprunt()));
             empruntRepository.save(emprunt);
             repo.save(document);
             return document;
