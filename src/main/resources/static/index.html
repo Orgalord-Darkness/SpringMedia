@@ -2,8 +2,171 @@
 <html>
     <head>
         <title>SpringMedia</title>
+        <style>
+            table {
+                th {
+                    border: solid 1px black;
+                }
+
+                td {
+                    border: solid 1px black;
+                }
+            }
+        </style>
     </head>
     <body>
-        <h1>Bonjour</h1>
+        <h1>Tableau de documents</h1>
+        <button onclick="chargerDocuments()">Charger les documents</button>
+        <p id="message"></p>
+        <table>
+            <thead>
+                <th>Titre</th>
+                <th>Auteur</th>
+                <th>Année</th>
+                <th>Disponible</th>
+                <th>Actions</th>
+            </thead>
+            <tbody id="documents">
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tbody>
+        </table>
+
+        <form id="formulaire-livre">
+            <label>Titre <input id="titre"name="titre"></label>
+            <label>Année <input id="annee" name="annee" type="number"></label>
+            <label>Nombre de pages <input id="nbPages"name="nbPages" type="number"></label>
+            <label>Disponible<input id="disponible"name="disponible" type="radio"></label>
+            <label>
+                Auteur
+                <select id="auteurs" name="auteur">
+                </select>
+            </label>
+        </form>
     </body>
 </html>
+
+<script>
+    async function chargerDocuments() {
+
+        const url = "/api/documents";
+        const res = await fetch(url);
+        const message = document.getElementById("message")
+        const documents = await res.json();
+        console.log("yes");
+        const corpsTableau = document.getElementById("documents");
+        corpsTableau.innerHTML = "";
+        let boutonAction = null;
+
+        for (const doc of documents) {
+            const ligne = corpsTableau.insertRow();
+            ligne.insertCell().textContent = doc.titre;
+            ligne.insertCell().textContent = doc.auteur.prenom + ' '+doc.auteur.nom;
+            ligne.insertCell().textContent = doc.annee;
+            if (doc.disponible) {
+                const boutonEmprunter = document.createElement("button");
+                boutonEmprunter.textContent = "Emprunter";
+                boutonEmprunter.onclick = () => emprunter(doc.id);
+                ligne.insertCell().textContent = "Le document est disponible";
+                boutonAction = boutonEmprunter;
+            }  else {
+                ligne.insertCell().textContent = "Le document n'est pas disponible";
+                const boutonRendre = document.createElement("button");
+                boutonRendre.textContent = "Rendre";
+                boutonRendre.onclick = () => rendre(doc.id);
+                boutonAction = boutonRendre;
+            }
+
+            ligne.insertCell().appendChild(boutonAction);
+        }
+
+    }
+
+    // Affiche le message d'erreur envoyé par Spring (champ "message" du JSON d'erreur)
+    async function afficherErreur(reponse) {
+        const erreur = await reponse.json();
+        message.textContent = "Erreur " + reponse.status + " : " + erreur.message;
+    }
+
+    // 3. Rendre : POST /api/documents/{id}/retour
+    async function rendre(id) {
+        const reponse = await fetch("/api/documents/" + id + "/rendre", { method: "POST" });
+        if (reponse.ok) {
+            message.textContent = "Document rendu";
+        } else {
+            await afficherErreur(reponse); // 409 si le document n'était pas emprunté
+        }
+        chargerDocuments();
+    }
+
+    async function emprunter(id) {
+        const reponse = await fetch("/api/documents/" + id + "/emprunter?emprunteur=HM", { method: "POST" });
+        if (reponse.ok) {
+            message.textContent = "Document emprunté";
+        } else {
+            await afficherErreur(reponse); // 409 si le document n'était pas emprunté
+        }
+        chargerDocuments();
+    }
+
+    async function creer() {
+        const titre = document.getElementById('titre');
+        const auteurId = document.getElementById('auteurs');
+        const annee = document.getElementById('annee');
+        const disponible = document.getElementById('disponible');
+        const nbPages = document.getElementById('nombre-pages');
+
+        const livre = {
+            "titre":titre,
+            "auteur": {
+                "id":auteurId
+            },
+            "annee":annee,
+            "disponible":disponible,
+            "nbPages":nbPages
+        };
+
+        const reponse = await fetch("/api/documents/", { method: "POST", body: livre });
+        if (reponse.ok) {
+            message.textContent = "Document ajouté";
+        } else {
+            await afficherErreur(reponse); // 409 si le document n'était pas emprunté
+        }
+        chargerDocuments();
+    }
+
+    async function listerAuteurs() {
+        const url = "/api/auteurs";
+        const res = await fetch(url);
+        const message = document.getElementById("message")
+        const auteurs = await res.json();
+        const selectAuteurs = document.getElementById("auteurs");
+        corpsTableau.innerHTML = "";
+        let boutonAction = null;
+
+        for (const doc of documents) {
+            const ligne = corpsTableau.insertRow();
+            ligne.insertCell().textContent = doc.titre;
+            ligne.insertCell().textContent = doc.auteur.prenom + ' '+doc.auteur.nom;
+            ligne.insertCell().textContent = doc.annee;
+            if (doc.disponible) {
+                const boutonEmprunter = document.createElement("button");
+                boutonEmprunter.textContent = "Emprunter";
+                boutonEmprunter.onclick = () => emprunter(doc.id);
+                ligne.insertCell().textContent = "Le document est disponible";
+                boutonAction = boutonEmprunter;
+            }  else {
+                ligne.insertCell().textContent = "Le document n'est pas disponible";
+                const boutonRendre = document.createElement("button");
+                boutonRendre.textContent = "Rendre";
+                boutonRendre.onclick = () => rendre(doc.id);
+                boutonAction = boutonRendre;
+            }
+
+            ligne.insertCell().appendChild(boutonAction);
+        }
+    }
+</script>
