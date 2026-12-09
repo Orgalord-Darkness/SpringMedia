@@ -1,11 +1,13 @@
 package fr.unilasalle.mediatheque.modele;
 
+import fr.unilasalle.mediatheque.modele.Auteur;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Id;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
 public class Livre {
@@ -21,15 +23,16 @@ public class Livre {
     @Column(name="annee",  nullable = false)
     private Integer annee;
 
-    @Column(name="auteur", nullable = false)
-    private String auteur;
+    @ManyToOne
+    @NotNull
+    private Auteur auteur;
 
     @Column(name="disponible", nullable=false)
     private boolean disponible;
 
     public Livre() {}
 
-    public Livre(String titre, Integer annee, String auteur, Boolean disponible) {
+    public Livre(String titre, Integer annee, Auteur auteur, Boolean disponible) {
         this.titre = titre;
         this.annee = annee;
         this.auteur = auteur;
@@ -48,7 +51,7 @@ public class Livre {
         return annee;
     }
 
-    public String getAuteur() {
+    public Auteur getAuteur() {
         return auteur;
     }
 
@@ -64,7 +67,7 @@ public class Livre {
         this.annee = annee;
     }
 
-    public void setAuteur(String auteur) {
+    public void setAuteur(Auteur auteur) {
         this.auteur = auteur;
     }
 

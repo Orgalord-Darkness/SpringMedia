@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Optional;
@@ -75,8 +74,8 @@ public class LivreController {
 
     @PostMapping("/{id}/emprunter")
     @ResponseStatus(HttpStatus.OK)
-    public Livre emprunter(@PathVariable Long id) {
-        return service.emprunter(id);
+    public Livre emprunter(@PathVariable Long id, @RequestParam String emprunteur) {
+        return service.emprunter(id, emprunteur);
     }
 
     @PostMapping("/{id}/rendre")

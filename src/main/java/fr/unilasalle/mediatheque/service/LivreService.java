@@ -1,9 +1,15 @@
 package fr.unilasalle.mediatheque.service;
 
+import java.time.*;
 import fr.unilasalle.mediatheque.modele.Livre;
+import fr.unilasalle.mediatheque.modele.Auteur;
+import fr.unilasalle.mediatheque.modele.Emprunt;
 import fr.unilasalle.mediatheque.repository.LivreRepository;
+import fr.unilasalle.mediatheque.repository.EmpruntRepository;
+import fr.unilasalle.mediatheque.service.AuteurService;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 
@@ -14,9 +20,12 @@ import java.util.Optional;
 public class LivreService {
 
     private final LivreRepository repo;
-
-    public LivreService(LivreRepository repo) {
+    private final EmpruntRepository empruntRepository;
+    private final AuteurService auteurService;
+    public LivreService(LivreRepository repo,  AuteurService auteurService,  EmpruntRepository empruntRepository) {
         this.repo = repo;
+        this.empruntRepository =  empruntRepository;
+        this.auteurService = auteurService;
     }
 
     public List<Livre> lister() {
@@ -36,6 +45,7 @@ public class LivreService {
     }
 
     public Livre creer(Livre livre) {
+        livre.setAuteur(auteurService.trouver(livre.getAuteur().getId()));
         return repo.save(livre);
     }
 
@@ -43,7 +53,7 @@ public class LivreService {
         Livre livre = trouver(id);
         livre.setTitre(nouveau.getTitre());
         livre.setAnnee(nouveau.getAnnee());
-        livre.setAuteur(nouveau.getAuteur());
+        livre.setAuteur(auteurService.trouver(nouveau.getAuteur().getId()));
 
         return repo.save(livre);
     }
@@ -58,12 +68,15 @@ public class LivreService {
         return repo.findByTitreContainingIgnoreCase(titre);
     }
 
-    public Livre emprunter(Long id) {
+    @Transactional
+    public Livre emprunter(Long id, String emprunteur) {
         Livre livre = trouver(id);
         if (!livre.isDisponible()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Ce livre est déjà emprunté");
         } else {
             livre.setDisponible(false);
+            Emprunt emprunt = new Emprunt(livre, emprunteur, LocalDate.now(), LocalDate.now().plusDays(21));
+            empruntRepository.save(emprunt);
             repo.save(livre);
             return livre;
         }
@@ -79,5 +92,9 @@ public class LivreService {
             return livre;
         }
     }
+
+//    public Livre listerParAuteur(Auteur auteur) {
+//        return repo.findByAuteur(auteur);
+//    }
 
 }
