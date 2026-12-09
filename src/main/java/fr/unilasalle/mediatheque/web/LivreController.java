@@ -72,18 +72,6 @@ public class LivreController {
         return service.rechercher(titre);
     }
 
-    @PostMapping("/{id}/emprunter")
-    @ResponseStatus(HttpStatus.OK)
-    public Livre emprunter(@PathVariable Long id, @RequestParam String emprunteur) {
-        return service.emprunter(id, emprunteur);
-    }
-
-    @PostMapping("/{id}/rendre")
-    @ResponseStatus(HttpStatus.OK)
-    public Livre rendre(@PathVariable Long id) {
-        return service.rendre(id);
-    }
-
 
 
 }

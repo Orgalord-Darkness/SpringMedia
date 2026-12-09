@@ -54,6 +54,7 @@ public class LivreService {
         livre.setTitre(nouveau.getTitre());
         livre.setAnnee(nouveau.getAnnee());
         livre.setAuteur(auteurService.trouver(nouveau.getAuteur().getId()));
+        livre.setNbPages(nouveau.getNbPages());
 
         return repo.save(livre);
     }
@@ -66,31 +67,6 @@ public class LivreService {
 
     public List<Livre> rechercher(String titre) {
         return repo.findByTitreContainingIgnoreCase(titre);
-    }
-
-    @Transactional
-    public Livre emprunter(Long id, String emprunteur) {
-        Livre livre = trouver(id);
-        if (!livre.isDisponible()) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ce livre est déjà emprunté");
-        } else {
-            livre.setDisponible(false);
-            Emprunt emprunt = new Emprunt(livre, emprunteur, LocalDate.now(), LocalDate.now().plusDays(21));
-            empruntRepository.save(emprunt);
-            repo.save(livre);
-            return livre;
-        }
-    }
-
-    public Livre rendre(Long id) {
-        Livre livre = trouver(id);
-        if (livre.isDisponible()) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ce livre a déjà été rendu");
-        } else {
-            livre.setDisponible(true);
-            repo.save(livre);
-            return livre;
-        }
     }
 
 //    public Livre listerParAuteur(Auteur auteur) {
