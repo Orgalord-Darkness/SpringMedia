@@ -2,17 +2,7 @@
 <html>
     <head>
         <title>SpringMedia</title>
-        <style>
-            table {
-                th {
-                    border: solid 1px black;
-                }
-
-                td {
-                    border: solid 1px black;
-                }
-            }
-        </style>
+        <link rel="stylesheet" href="style.css"/>
     </head>
     <body>
         <h1>Tableau de documents</h1>
@@ -35,16 +25,19 @@
             </tbody>
         </table>
 
+        <button onclick="listerAuteurs()">Charger les auteurs</button>
         <form id="formulaire-livre">
             <label>Titre <input id="titre"name="titre"></label>
             <label>Année <input id="annee" name="annee" type="number"></label>
-            <label>Nombre de pages <input id="nbPages"name="nbPages" type="number"></label>
-            <label>Disponible<input id="disponible"name="disponible" type="radio"></label>
+            <label>Nombre de pages <input id="nombre-pages"name="nbPages" type="number"></label>
+            <label>Disponible<input id="disponible"name="disponible" type="checkbox" value="true"></label>
             <label>
                 Auteur
                 <select id="auteurs" name="auteur">
+                    <option disabled>-- Choisir un auteur --</option>
                 </select>
             </label>
+            <button type="button" onclick="creer()">Ajouter un livre</button>
         </form>
     </body>
 </html>
@@ -113,11 +106,11 @@
     }
 
     async function creer() {
-        const titre = document.getElementById('titre');
-        const auteurId = document.getElementById('auteurs');
-        const annee = document.getElementById('annee');
-        const disponible = document.getElementById('disponible');
-        const nbPages = document.getElementById('nombre-pages');
+        const titre = document.getElementById('titre').value;
+        const auteurId = document.getElementById('auteurs').value;
+        const annee = document.getElementById('annee').value;
+        const disponible = document.getElementById('disponible').value;
+        const nbPages = document.getElementById('nombre-pages').value;
 
         const livre = {
             "titre":titre,
@@ -129,44 +122,33 @@
             "nbPages":nbPages
         };
 
-        const reponse = await fetch("/api/documents/", { method: "POST", body: livre });
+        const reponse = await fetch("/api/livres", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(livre) //l'objet {}n'est pas automatiquement en JSON il faut JSON.stringify pour convertir
+        });
         if (reponse.ok) {
             message.textContent = "Document ajouté";
+            chargerDocuments();
         } else {
             await afficherErreur(reponse); // 409 si le document n'était pas emprunté
+            console.log("Erreur API :", reponse.status);
+            console.log("Erreur affichée");
         }
-        chargerDocuments();
     }
 
     async function listerAuteurs() {
         const url = "/api/auteurs";
         const res = await fetch(url);
-        const message = document.getElementById("message")
         const auteurs = await res.json();
         const selectAuteurs = document.getElementById("auteurs");
-        corpsTableau.innerHTML = "";
-        let boutonAction = null;
+        selectAuteurs.innerHTML = "";
 
-        for (const doc of documents) {
-            const ligne = corpsTableau.insertRow();
-            ligne.insertCell().textContent = doc.titre;
-            ligne.insertCell().textContent = doc.auteur.prenom + ' '+doc.auteur.nom;
-            ligne.insertCell().textContent = doc.annee;
-            if (doc.disponible) {
-                const boutonEmprunter = document.createElement("button");
-                boutonEmprunter.textContent = "Emprunter";
-                boutonEmprunter.onclick = () => emprunter(doc.id);
-                ligne.insertCell().textContent = "Le document est disponible";
-                boutonAction = boutonEmprunter;
-            }  else {
-                ligne.insertCell().textContent = "Le document n'est pas disponible";
-                const boutonRendre = document.createElement("button");
-                boutonRendre.textContent = "Rendre";
-                boutonRendre.onclick = () => rendre(doc.id);
-                boutonAction = boutonRendre;
-            }
-
-            ligne.insertCell().appendChild(boutonAction);
+        for (const auteur of auteurs) {
+            const option = document.createElement("option");
+            option.value = auteur.id;
+            option.textContent = auteur.prenom + ' ' + auteur.nom;
+            selectAuteurs.appendChild(option);
         }
     }
 </script>

@@ -1,0 +1,310 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Special+Elite&display=swap');
+
+:root {
+    --background: #080909;
+    --surface: #111313;
+    --surface-light: #191b1c;
+    --border: #303334;
+    --text: #dededb;
+    --text-muted: #929593;
+    --white: #f2f2ef;
+    --hover: #242728;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 55px 8%;
+    background-image:
+            linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.88)),
+            url('https://img.stablecog.com/insecure/1920w/aHR0cHM6Ly9iLnN0YWJsZWNvZy5jb20vMjY4YmJhMDctNzQ4Mi00ZTk3LTlhZTQtYzcxMWRkN2NmNmRmLmpwZWc.webp');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-color: var(--background);
+
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+}
+
+/* TITRE PRINCIPAL */
+
+h1 {
+    font-family: 'Special Elite', cursive;
+    text-align: center;
+    font-size: clamp(27px, 4vw, 42px);
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: var(--white);
+    margin: 15px 0 50px;
+    text-shadow: 0 3px 15px #000;
+}
+
+/* BOUTONS */
+
+button {
+    background: #171919;
+    border: 1px solid #444849;
+    color: var(--white);
+    padding: 13px 22px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border-radius: 3px;
+    margin: 8px 0;
+}
+
+button:hover {
+    background: #303435;
+    border-color: #858989;
+    box-shadow: 0 0 18px rgba(255,255,255,.07);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* MESSAGES */
+
+#message {
+    color: #d0d0cc;
+    font-size: 14px;
+    min-height: 25px;
+    margin: 20px 0;
+    padding-left: 12px;
+    border-left: 2px solid #858989;
+}
+
+/* TABLEAU */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0 65px;
+    background: rgba(8, 9, 9, 0.96);
+    border: 1px solid var(--border);
+    box-shadow: 0 15px 45px rgba(0,0,0,.8);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+thead {
+    background: #1c1f20;
+}
+
+th {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #e4e4e0;
+    padding: 19px 14px;
+    border: 1px solid var(--border);
+}
+
+td {
+    padding: 17px 14px;
+    border: 1px solid #252829;
+    text-align: center;
+    font-size: 14px;
+    color: #c3c5c2;
+}
+
+tbody tr {
+    transition: background .25s ease;
+}
+
+tbody tr:nth-child(even) {
+    background: rgba(255,255,255,.018);
+}
+
+tbody tr:hover {
+    background: rgba(255,255,255,.065);
+}
+
+/* FORMULAIRE */
+
+form {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 38px;
+    background: rgba(9, 10, 10, 0.97);
+    border: 1px solid #383c3d;
+    border-radius: 4px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.85);
+}
+
+form::before {
+    content: "REGISTRE DES ARCHIVES";
+    display: block;
+    font-family: 'Special Elite', cursive;
+    color: #e0e0dc;
+    text-align: center;
+    font-size: 21px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+form::after {
+    content: "DOCUMENTS SCOLAIRES — ACCÈS RESTREINT";
+    display: block;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #777d7d;
+    margin-bottom: 38px;
+}
+
+/* LABELS */
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .8px;
+    color: #c9cbc8;
+}
+
+/* CHAMPS */
+
+input,
+select {
+    width: 100%;
+    padding: 13px 14px;
+    background: #121515;
+    border: 1px solid #393e3f;
+    border-radius: 3px;
+    color: #ededeb;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: .25s ease;
+}
+
+input:hover,
+select:hover {
+    border-color: #626768;
+}
+
+input:focus,
+select:focus {
+    border-color: #a4a8a7;
+    background: #181b1c;
+    box-shadow: 0 0 0 3px rgba(255,255,255,.045);
+}
+
+input::placeholder {
+    color: #737878;
+}
+
+/* CASE À COCHER */
+
+input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #bdbfbc;
+    cursor: pointer;
+}
+
+form label:has(input[type="checkbox"]) {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+/* BOUTON DU FORMULAIRE */
+
+form button {
+    display: block;
+    width: 100%;
+    margin-top: 30px;
+    padding: 15px;
+    background: #dededb;
+    color: #101212;
+    border: 1px solid #dededb;
+    font-weight: 700;
+}
+
+form button:hover {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+}
+
+/* LISTE DÉROULANTE */
+
+select option {
+    background: #121515;
+    color: #ededeb;
+}
+
+/* SÉLECTION */
+
+::selection {
+    background: #777;
+    color: white;
+}
+
+/* BARRE DE DÉFILEMENT */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050606;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #414646;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #777d7d;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    body {
+        padding: 25px 4%;
+    }
+
+    h1 {
+        font-size: 25px;
+        letter-spacing: 2px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    th, td {
+        padding: 12px 9px;
+        font-size: 12px;
+    }
+
+    form {
+        padding: 23px;
+    }
+}
